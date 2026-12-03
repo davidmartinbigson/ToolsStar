@@ -977,7 +977,7 @@ ck("tool→guide internal links number in the hundreds", rails.flat().length >= 
 // Category hygiene: near-duplicate category strings split /blog into two
 // sections that look like the same section.
 const cats = [...new Set(ARTICLES.map((a) => a.category))];
-ck("blog categories are distinct strings", cats.length === 7, cats.join(" | "));
+ck("blog categories are distinct strings", cats.length === 8, cats.join(" | "));
 ck("no plural/singular category drift", !cats.some((c) => c.includes("PDFs")), cats.join(" | "));
 const tsSrc = src("components/ToolShell.js");
 ck("ToolShell imports guidesForTool", tsSrc.includes("import { ARTICLES, guidesForTool } from \"@/lib/articles\""));

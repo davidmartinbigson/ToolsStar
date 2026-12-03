@@ -1008,6 +1008,12 @@ ck("no build-time timestamp left in the sitemap", !smSrc.includes("const now = n
 const smTools = smSrc.slice(smSrc.indexOf("...TOOLS.map"), smSrc.indexOf("...SITE_PAGES.map"));
 ck("untracked tool pages claim no lastmod", !smTools.includes("lastModified"), smTools.replace(/\s+/g, " ").slice(0, 120));
 
+// Search Console ownership: the HTML-tag value lives in the deploy env, and
+// the head renders it only when present — never hardcoded in a public repo.
+ck("layout renders the Search Console tag from env", src("app/layout.js").includes("verification: GSC_VERIFICATION ? { google: GSC_VERIFICATION } : undefined"));
+ck("site config reads the verification token from env only", src("lib/site.js").includes('export const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION || "";'));
+ck("no verification token hardcoded in the repo", !/google-site-verification|K8gLDwkj7ZW12RBjF7RVtk/.test(src("app/layout.js") + src("lib/site.js")));
+
 // The resubmission gate (docs/adsense-resubmit-gate.md) condition 5 must stay
 // executable rather than a promise: the audit script is the evidence.
 const auditSrc = src("scripts/adsense-audit.mjs");

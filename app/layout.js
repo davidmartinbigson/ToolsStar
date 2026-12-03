@@ -11,6 +11,7 @@ import {
   ADS_ENABLED,
   ADSENSE_CLIENT,
   FACEBOOK_PAGE,
+  GSC_VERIFICATION,
 } from "@/lib/site";
 
 export const metadata = {
@@ -29,6 +30,9 @@ export const metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   alternates: { canonical: "/" },
+  // Ownership proof for Google Search Console (HTML-tag method). Absent
+  // unless the deploy environment provides it, so the head stays clean.
+  verification: GSC_VERIFICATION ? { google: GSC_VERIFICATION } : undefined,
   openGraph: {
     type: "website",
     siteName: SITE_NAME,

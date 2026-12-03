@@ -7,7 +7,18 @@
 // Deliberately dependency-free: plain fetch + string checks. Every check
 // prints PASS/FAIL with the evidence, so a failure is never a mystery.
 
+import { readFileSync } from "node:fs";
+
 const BASE = (process.env.BASE_URL || "http://127.0.0.1:3111").replace(/\/$/, "");
+// Expectations are derived from the catalog, never hardcoded: the sitemap must
+// list every tool + every guide + the 8 fixed pages, and carry one truthful
+// lastmod per guide plus the two index pages (home + /blog).
+const slugCount = (rel) =>
+  (readFileSync(new URL(`../${rel}`, import.meta.url), "utf8").match(/^\s{4}slug: "/gm) || []).length;
+const TOOLS_COUNT = slugCount("lib/tools.js");
+const GUIDES_COUNT = slugCount("lib/articles.js");
+const EXPECTED_URLS = TOOLS_COUNT + GUIDES_COUNT + 8;
+const EXPECTED_LASTMODS = GUIDES_COUNT + 2;
 const PUB = "pub-4596969703585504";
 const CLIENT = "ca-pub-4596969703585504";
 
@@ -68,10 +79,10 @@ const sm = await get("/sitemap.xml");
 const urls = [...sm.text.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 const lastmods = [...sm.text.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((m) => m[1]);
 ck("served with 200 as XML", sm.status === 200 && sm.type.includes("xml"), `${sm.status} ${sm.type}`);
-ck("lists every route (85 expected: 52 tools + 25 guides + 8)", urls.length === 85, String(urls.length));
+ck(`lists every route (${EXPECTED_URLS} expected: ${TOOLS_COUNT} tools + ${GUIDES_COUNT} guides + 8)`, urls.length === EXPECTED_URLS, String(urls.length));
 ck("all URLs are absolute and on the canonical domain", urls.every((u) => u.startsWith("https://toolsstars.com")), urls.find((u) => !u.startsWith("https://toolsstars.com")) || "");
 ck("no duplicate URLs", new Set(urls).size === urls.length, String(new Set(urls).size));
-ck("guides + index pages carry a truthful lastmod", lastmods.length === 27, String(lastmods.length));
+ck("guides + index pages carry a truthful lastmod", lastmods.length === EXPECTED_LASTMODS, String(lastmods.length));
 ck("no lastmod claims a future date", lastmods.every((d) => new Date(d) <= new Date()), lastmods.filter((d) => new Date(d) > new Date()).join());
 
 /* ── 4. Ad code in the rendered HTML ──────────────────────────────────────── */

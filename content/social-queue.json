@@ -1,44 +1,45 @@
 [
   {
-    "date": "2026-11-19",
+    "date": "2026-12-03",
     "type": "link",
-    "message": "Pasted your signature into Word and got a white sticker instead of ink? That's a JPEG problem, not your problem — JPEG cannot store transparency at all. The five-minute fix:",
-    "link": "https://toolsstars.com/blog/transparent-signature-from-photo"
+    "message": "Your logo looks superb on the homepage and like a smear of mud in the browser tab. The tab is 16 pixels wide — here are the eight sizes devices actually request, and the design rules that survive 16px:",
+    "link": "https://toolsstars.com/blog/favicon-sizes-explained"
   },
   {
-    "date": "2026-11-20",
+    "date": "2026-12-04",
     "type": "link",
-    "message": "Your 3-second GIF is 11 MB because GIF stores every frame as a full 256-colour image — a format designed in 1987. The three dials (fps, crop, palette) that fix it:",
-    "link": "https://toolsstars.com/blog/why-gifs-are-so-large"
+    "message": "iPhone caps ringtones at 30 seconds; Android caps nothing but attention. The length table per platform, the two-second recognition test, and why your ringtone sounds quiet on a phone speaker:",
+    "link": "https://toolsstars.com/blog/ringtone-length-rules"
   },
   {
-    "date": "2026-11-21",
+    "date": "2026-12-05",
     "type": "link",
-    "message": "GPA is not the average of your grades — it's the average weighted by credits, and the difference shows up in the first decimal. The 4.0 scale explained with a worked example (students, this one's yours):",
-    "link": "https://toolsstars.com/blog/gpa-4-scale-explained"
+    "message": "A website asked to record your screen and your stomach dropped? The picker IS the permission: what tab, window and screen capture can contain, the audio tick box, and why an in-browser recorder never uploads a frame:",
+    "link": "https://toolsstars.com/blog/browser-screen-recording-privacy"
   },
   {
-    "date": "2026-11-22",
+    "date": "2026-12-06",
     "type": "link",
-    "message": "\"Convert video to MP3\" is usually a misnomer — the audio file is already sitting inside the video. When extraction is a lossless copy, and when it quietly costs you a generation of quality:",
-    "link": "https://toolsstars.com/blog/video-to-mp3-demux-vs-transcode"
+    "message": "Subtract 1998 from 2026 and you get 28 — but on 3 January that person is still 27. Age counts completed years, and the calendar makes that fiddly: the borrow algorithm, leap-day conventions, and why days never lie:",
+    "link": "https://toolsstars.com/blog/exact-age-date-maths"
   },
   {
-    "date": "2026-11-23",
+    "date": "2026-12-07",
+    "type": "photo",
+    "image": "https://toolsstars.com/social/fb-tip-pdf-images.jpg",
+    "message": "A 40 MB PDF is almost never 40 MB of words — it is oversized images wearing a document's clothes. What actually shrinks it, and the one thing compression must never touch:",
+    "link": "https://toolsstars.com/blog/compress-pdf-size"
+  },
+  {
+    "date": "2026-12-08",
     "type": "link",
-    "message": "Sunday question: what's the most annoying file task you hit every week? Compressing? Converting? Signing? Scanning? Tell us below — the most-answered one gets a proper how-to guide next.",
+    "message": "Your 3-minute song is 7.2 MB because of one dial: bitrate × duration. The size table from 320 kbps down to 64 kbps mono, and what you actually hear losing at each step:",
+    "link": "https://toolsstars.com/blog/mp3-bitrate-size-maths"
+  },
+  {
+    "date": "2026-12-09",
+    "type": "link",
+    "message": "Honest question: which file format causes you the most trouble each week — JPG, PDF, MP3 or GIF? The most-mentioned one gets a measured, numbers-first guide next week.",
     "link": ""
-  },
-  {
-    "date": "2026-11-24",
-    "type": "link",
-    "message": "Photograph a paper form and it comes out grey, tilted and shadowed. A real scan is four quiet corrections: corners squared, light flattened, whites made white, size normalised. How to shoot paper so the pipeline can save it:",
-    "link": "https://toolsstars.com/blog/phone-document-scan-pipeline"
-  },
-  {
-    "date": "2026-11-25",
-    "type": "link",
-    "message": "The Common App counts words (250–650). UCAS counts characters (4,000) and lines (47). Paste the same essay into both and the counters disagree with each other — here's why, plus the pre-paste checklist:",
-    "link": "https://toolsstars.com/blog/application-essay-word-limits"
   }
 ]

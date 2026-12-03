@@ -63,6 +63,8 @@ Publisher: `ca-pub-4596969703585504`. One account only, forever.
 | 21 Nov | GSC Page indexing screenshot #1 (owner) | Indexed **18** (was 17); not indexed 63 = discovered-not-indexed **62** (was 56), crawled-not-indexed **0** (was 1), redirect 1 |
 | 21 Nov | GSC Sitemaps (owner) | sitemap re-read **20 Nov** — the day after the internal-linking deploy — discovered pages **85** (was 79), Success |
 | 21 Nov | Guides #26–#28 shipped (MP3 bitrate maths, ringtone length rules, favicon sizes) | **28 guides live** — substance condition met with margin |
+| 3 Dec | Guides #29–#30 shipped (screen-recording privacy, exact age maths) | **30 guides live** |
+| 3 Dec | Final audit (condition 5) against a production-identical build | **51/51** — 87 URLs, 29 truthful lastmods; expectations now derived from the catalog so they can never go stale |
 
 **Reading of the 21 Nov numbers.** The funnel is widening before it fills: the
 sitemap was re-read the day after the internal-linking + truthful-lastmod
